@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lungdrug
+      POSTGRES_USER: lungdrug
+      POSTGRES_PASSWORD: lungdrug_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - lungdrug_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lungdrug -d lungdrug"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  lungdrug_pgdata:
